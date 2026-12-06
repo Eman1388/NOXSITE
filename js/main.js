@@ -1,12 +1,19 @@
-```javascript
+
 (function () {
 
-    // بخش نظرات مشتریان
+    "use strict";
+
+    // =========================
+    // Testimonials
+    // =========================
+
     var q = document.getElementById("tq");
+    var tn = document.getElementById("tn");
+    var tr = document.getElementById("tr");
 
-    if (q) {
+    if (q && tn && tr) {
 
-        var T = [
+        var testimonials = [
             [
                 "NOX وب‌سایتی حرفه‌ای و متناسب با هویت برند ما طراحی کرد. همکاری با این تیم تجربه‌ای مثبت بود.",
                 "آرمان رضایی",
@@ -24,77 +31,100 @@
             ]
         ];
 
-        var i = 0;
-        var d = document.querySelectorAll(".dots i");
+        var index = 0;
 
-        function show() {
+        var dots = document.querySelectorAll(".dots i");
+        var buttons = document.querySelectorAll(".ctl button");
 
-            q.textContent = T[i][0];
+        function showTestimonial() {
 
-            document.getElementById("tn").textContent = T[i][1];
+            q.textContent = testimonials[index][0];
+            tn.textContent = testimonials[index][1];
+            tr.textContent = testimonials[index][2];
 
-            document.getElementById("tr").textContent = T[i][2];
+            dots.forEach(function (dot, i) {
 
-            d.forEach(function (x, k) {
-                x.className = k === i ? "on" : "";
+                dot.classList.toggle("on", i === index);
+
             });
 
         }
 
-        document.querySelectorAll(".ctl button").forEach(function (b) {
+        buttons.forEach(function (button) {
 
-            b.onclick = function () {
+            button.addEventListener("click", function () {
 
-                i = (i + Number(b.dataset.d) + T.length) % T.length;
+                var direction = Number(button.dataset.d);
 
-                show();
+                if (direction !== 1 && direction !== -1) {
+                    return;
+                }
 
-            };
+                index = (
+                    index + direction + testimonials.length
+                ) % testimonials.length;
+
+                showTestimonial();
+
+            });
 
         });
+
+        showTestimonial();
 
     }
 
 
-    // فرم ارتباط با ما
-    var f = document.getElementById("cf");
-    var m = document.getElementById("msg");
+    // =========================
+    // Contact Form
+    // =========================
 
-    if (f) {
+    var form = document.getElementById("cf");
+    var message = document.getElementById("msg");
 
-        f.onsubmit = function (e) {
+    if (form && message) {
 
-            e.preventDefault();
+        form.addEventListener("submit", function (event) {
 
-            var n = f.n.value.trim();
-            var em = f.e.value.trim();
-            var ms = f.m.value.trim();
+            event.preventDefault();
+
+            var name = form.elements["n"]?.value.trim();
+            var email = form.elements["e"]?.value.trim();
+            var text = form.elements["m"]?.value.trim();
 
             if (
-                !n ||
-                !ms ||
-                !/^\S+@\S+\.\S+$/.test(em)
+                !name ||
+                !email ||
+                !text ||
+                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
             ) {
 
-                m.textContent = "لطفاً نام، ایمیل معتبر و پیام خود را وارد کنید.";
+                message.textContent =
+                    "لطفاً نام، ایمیل معتبر و پیام خود را وارد کنید.";
 
                 return;
 
             }
 
-            location.href =
+            var subject = encodeURIComponent(
+                "درخواست همکاری از طرف " + name
+            );
+
+            var body = encodeURIComponent(
+                text + "\n\n" + name + " <" + email + ">"
+            );
+
+            message.textContent =
+                "در حال باز کردن برنامه ایمیل برای ارسال پیام...";
+
+            window.location.href =
                 "mailto:hello@nox.agency?subject=" +
-                encodeURIComponent("درخواست همکاری از طرف " + n) +
+                subject +
                 "&body=" +
-                encodeURIComponent(
-                    ms + "\n\n" + n + " <" + em + ">"
-                );
+                body;
 
-            m.textContent = "در حال باز کردن برنامه ایمیل برای ارسال پیام...";
-
-        };
+        });
 
     }
 
 })();
-```
