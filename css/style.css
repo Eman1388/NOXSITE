@@ -1102,3 +1102,65 @@ footer nav {
         animation: none;
     }
 }
+
+/* TEAM BACKGROUNDS */
+
+.pp {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(192, 132, 252, .2);
+    transition: .4s ease;
+    
+}
+
+/* تصاویر اعضای تیم */
+
+.pp.majed {
+    background-image:
+        linear-gradient(to top, #050407 0%, transparent 75%),
+        url("../imgs/maju.jpg");
+}
+
+.pp.iman {
+    background-image:
+        linear-gradient(to top, #050407 0%, transparent 75%),
+        url("../imgs/iman.jpg");
+}
+
+.pp.hesam {
+    background-image:
+        linear-gradient(to top, #050407 0%, transparent 75%),
+        url("../imgs/hesam.jpg");
+}
+
+/* متن روی تصاویر */
+
+.pp div {
+    position: absolute;
+    z-index: 2;
+    inset: auto 14px 18px;
+}
+
+.pp h3 {
+    font-size: 17px;
+    color: white;
+}
+
+.pp span {
+    color: #c084fc;
+    font-size: 12px;
+}
+
+/* Hover */
+
+.pp:hover {
+    transform: translateY(-8px);
+    border-color: #c084fc;
+    box-shadow: 0 15px 40px rgba(139, 0, 255, .3);
+    background-position: center;
+}
