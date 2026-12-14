@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 
@@ -21,7 +19,6 @@
 </head>
 
 <body>
-
 <header>
     <div class="w">
 
@@ -29,7 +26,7 @@
             NO<b>X</b>
         </a>
 
-        <nav aria-label="منوی اصلی">
+        <nav class="primary-nav" id="primary-nav" aria-label="منوی اصلی">
             <a class="on" href="index.html">خانه</a>
             <a href="about.html">درباره ما</a>
             <a href="services.html">خدمات</a>
@@ -38,13 +35,24 @@
             <a href="https://porsino.com/f/zpjzsrswsg">تماس با ما</a>
         </nav>
 
+        <button
+            class="menu-toggle"
+            type="button"
+            aria-label="باز کردن منو"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <a class="btn" href="https://porsino.com/f/zpjzsrswsg">
             شروع همکاری <span aria-hidden="true">←</span>
         </a>
 
     </div>
 </header>
-
 <main>
 
     <!-- Hero Section -->
@@ -231,3 +239,4 @@
 <br>
 </body>
 </html>
+این چه گندیه زدی توی پروژه من مادر جنده
