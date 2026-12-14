@@ -824,9 +824,51 @@ footer nav {
 /* RESPONSIVE */
 
 @media (max-width: 1000px) {
-    nav {
-        display: none;
+    header nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        font-size: 12px;
+        flex-wrap: wrap;
     }
+
+    header .w {
+        gap: 12px;
+    }
+
+    header .logo {
+        font-size: 23px;
+    }
+
+    header .btn {
+        padding: 8px 12px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 600px) {
+    header .w {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 12px;
+    }
+
+    header nav {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        font-size: 12px;
+        order: 3;
+    }
+
+    header .logo {
+        font-size: 23px;
+    }
+}
 
     .split,
     .team,
