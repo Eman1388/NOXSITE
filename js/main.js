@@ -1,4 +1,3 @@
-
 (function () {
 
     "use strict";
@@ -73,3 +72,5 @@
         showTestimonial();
 
     }
+
+})(); 
